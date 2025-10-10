@@ -60,7 +60,7 @@ export const ResumeUpload = ({ onUpload, isAnalyzing }: ResumeUploadProps) => {
             const text = await extractText(file);
             setFileName(file.name);
             onUpload(text);
-        } catch (error) {
+        } catch {
             toast.error("Error reading file", {
                 description: "Failed to extract text from file",
             });

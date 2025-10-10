@@ -26,13 +26,15 @@ export const FileUploader = () => {
         setResult(null);
 
         try {
+            console.log("DEBUG resume t4ext = ", resumeText);
             toast("Analysis complete!", {
                 description: "Your resume has been analyzed successfully.",
             });
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Analysis error:', error);
+            const errorMessage = error instanceof Error ? error.message : "Failed to analyze resume. Please try again.";
             toast.error("Analysis failed", {
-                description: error.message || "Failed to analyze resume. Please try again.",
+                description: errorMessage,
             });
         } finally {
             setIsAnalyzing(false);

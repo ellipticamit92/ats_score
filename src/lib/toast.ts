@@ -80,7 +80,7 @@ export const showToast = {
     }: {
       loading: string;
       success: (data: T) => string | string;
-      error: (err: any) => string | string;
+      error: (err: unknown) => string | string;
     }
   ) => toast.promise(promise, { loading, success, error }),
 
@@ -108,5 +108,5 @@ export const showToast = {
   dismiss: (id?: string | number) => toast.dismiss(id),
 
   // Custom styled toasts
-  custom: (jsx: any) => toast.custom(jsx),
+  custom: (renderFn: (id: string | number) => React.ReactElement) => toast.custom(renderFn),
 };

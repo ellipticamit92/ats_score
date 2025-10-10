@@ -11,7 +11,10 @@ export function useToast() {
       return showToast.promise(operation(), {
         loading: `Processing ${entity}...`,
         success: successMessage || (() => `${entity} processed successfully`),
-        error: (err: any) => `Failed to process ${entity}: ${err.message}`,
+        error: (err: unknown) => {
+          const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+          return `Failed to process ${entity}: ${errorMessage}`;
+        },
       });
     },
     []
@@ -19,7 +22,7 @@ export function useToast() {
 
   const handleAsyncOperation = useCallback(
     async (
-      operation: () => Promise<any>,
+      operation: () => Promise<unknown>,
       entity: string,
       action: "create" | "update" | "delete" | "fetch"
     ) => {
@@ -30,9 +33,10 @@ export function useToast() {
         showToast.dismiss(loadingToast);
         showToast[`${action}Success`](entity);
         return result;
-      } catch (error: any) {
+      } catch (error: unknown) {
         showToast.dismiss(loadingToast);
-        showToast[`${action}Error`](entity, error.message);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        showToast[`${action}Error`](entity, errorMessage);
         throw error;
       }
     },

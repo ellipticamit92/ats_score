@@ -1,6 +1,6 @@
 import { Footer } from "@/components/templates/footer";
 import { Header } from "@/components/templates/header";
-import { FileCheck2, Shield, Sparkles, Zap } from "lucide-react";
+import { ChevronLeft, FileCheck2, Shield, Sparkles, Zap } from "lucide-react";
 import Image from "next/image";
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
                     <div className="text-sm text-muted-foreground">Accuracy</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary">&lt;30s</div>
+                    <div className="text-3xl font-bold text-primary">     <ChevronLeft /> 30s</div>
                     <div className="text-sm text-muted-foreground">Analysis Time</div>
                   </div>
                   <div className="text-center">
@@ -50,9 +50,8 @@ export default function Home() {
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-3xl blur-3xl" />
                 <div className="border-2 h-72">
-                <Image src="/download.jpeg" alt="" fill />
+                  <Image src="/download.jpeg" alt="" fill />
                 </div>
-               
               </div>
             </div>
           </div>
@@ -87,7 +86,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-semibold">Actionable Tips</h3>
               <p className="text-muted-foreground">
-                Receive specific recommendations to improve your resume's ATS score
+                Receive specific recommendations to improve your resume&pos;s ATS score
               </p>
             </div>
           </div>
